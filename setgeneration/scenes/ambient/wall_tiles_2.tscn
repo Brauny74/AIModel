@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=4 uid="uid://phks4pcvrvbc"]
+
+[ext_resource type="Texture2D" uid="uid://bcwxxtxb5p1c1" path="res://models/ambient/wall_tiles_Tiles004_1K-JPG_Color.jpg" id="1_cjywp"]
+[ext_resource type="Texture2D" uid="uid://bgsqckdemyf1x" path="res://models/ambient/wall_tiles_Tiles004_1K-JPG_Roughness.png" id="2_j112k"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_lq2wi"]
+[ext_resource type="Texture2D" uid="uid://d3f1rk30in2pq" path="res://models/ambient/LilySurface/texturehaven/Square Tiles 03/1k (png)/diffuse.png" id="4_mesop"]
+[ext_resource type="Texture2D" uid="uid://cfd3m1xca7vsv" path="res://models/ambient/LilySurface/texturehaven/Square Tiles 03/1k (png)/ARM.png" id="5_7xmqn"]
+[ext_resource type="Texture2D" uid="uid://csgn0sru5dr7y" path="res://models/ambient/LilySurface/texturehaven/Square Tiles 03/1k (png)/height.png" id="6_rle46"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybwaq"]
+resource_name = "ambientCG/Tiles004/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_cjywp")
+metallic_texture = ExtResource("2_j112k")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_j112k")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_dtwgp"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.02, 2, 2, 0.04),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "ambientCG/Tiles004/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ye1k1"]
+resource_name = "wall_tiles_Cube_002"
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.02, 2, 2, 0.04),
+"attribute_data": PackedByteArray("bsD2qv//coD///aqbsBygN6AcoBuwO5VbsBygN6A7lXegP//bsB61W7A///egHrVTUH2qt6AcoDegPaqTUFygN6A9qpuwHKAbsD2qt6AcoDegHrVbsD2qm7AetXegPaq"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_ybwaq"),
+"name": "ambientCG/Tiles004/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(3.92014, 5.86084, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_dtwgp")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c073p"]
+render_priority = 0
+shader = ExtResource("3_lq2wi")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/texture_albedo = ExtResource("4_mesop")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/texture_metallic = ExtResource("5_7xmqn")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("6_rle46")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cjywp"]
+points = PackedVector3Array(-1.01587, -0.0154753, -0.0358606, 1.01587, 2.01548, 0.0276066, 1.01587, 2.01548, -0.0358606, -1.01587, 2.01548, 0.0276066, 1.01587, -0.0154753, 0.0276066, 1.01587, -0.0154753, -0.0358606, -1.01587, 2.01548, -0.0358606, -1.01587, -0.0154753, 0.0276066)
+
+[node name="wall_tiles_2" type="Node3D"]
+
+[node name="Cube" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_ye1k1")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_c073p")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_cjywp")

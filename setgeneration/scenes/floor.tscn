@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddoc5sqgsp2u1"]
+
+[ext_resource type="PackedScene" uid="uid://d1jhi6caa71gc" path="res://models/floor.glb" id="1_ukw5w"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_3lc0u"]
+[ext_resource type="Texture2D" uid="uid://2rdohbxyhqrq" path="res://models/floor_Tiles036_1K-JPG_Color.jpg" id="3_7525o"]
+[ext_resource type="Texture2D" uid="uid://bm711rpqfmtpe" path="res://models/floor_Tiles036_1K-JPG_Roughness.png" id="4_poy5y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bx2v"]
+render_priority = 0
+shader = ExtResource("2_3lc0u")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("3_7525o")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("4_poy5y")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kuqtn"]
+size = Vector3(2, 0.5, 2)
+
+[node name="floor" instance=ExtResource("1_ukw5w")]
+
+[node name="Plane" parent="." index="0"]
+layers = 3
+surface_material_override/0 = SubResource("ShaderMaterial_1bx2v")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_kuqtn")

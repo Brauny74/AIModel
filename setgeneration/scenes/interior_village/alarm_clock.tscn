@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://csghjn35u5t4e"]
+
+[ext_resource type="PackedScene" uid="uid://cov3wg1psq34e" path="res://models/Objects_Interior(Village)_Demo/clock.tscn" id="1_bfoyi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbg1x"]
+size = Vector3(0.4, 0.2, 0.2)
+
+[node name="alarm_clock" type="Node3D"]
+
+[node name="clock" parent="." instance=ExtResource("1_bfoyi")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="clock"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="clock/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.49012e-08, 3.72529e-08, -2.98023e-08)
+shape = SubResource("BoxShape3D_tbg1x")

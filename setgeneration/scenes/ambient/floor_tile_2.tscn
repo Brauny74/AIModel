@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://cdmx0a0666mpb"]
+
+[ext_resource type="Texture2D" uid="uid://cs1obea41rerx" path="res://models/ambient/floor_tiles_Tiles074_1K-JPG_Color.jpg" id="1_8a76t"]
+[ext_resource type="Texture2D" uid="uid://cca8hbone5asc" path="res://models/ambient/floor_tiles_Tiles074_1K-JPG_Roughness.png" id="2_7fc3n"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_rlq5n"]
+[ext_resource type="Texture2D" uid="uid://c6hv1rjyrgar6" path="res://models/ambient/LilySurface/texturehaven/Floor Tiles 06/1k (png)/diffuse.png" id="4_on0in"]
+[ext_resource type="Texture2D" uid="uid://c24d4i05katwb" path="res://models/ambient/LilySurface/texturehaven/Floor Tiles 06/1k (png)/specular.png" id="5_1w2qq"]
+[ext_resource type="Texture2D" uid="uid://bvtgsmac8wfrv" path="res://models/ambient/LilySurface/texturehaven/Floor Tiles 06/1k (png)/height.png" id="6_6fjb8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wpcpq"]
+resource_name = "ambientCG/Tiles074/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_8a76t")
+metallic_texture = ExtResource("2_7fc3n")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_7fc3n")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_21nh3"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "ambientCG/Tiles074/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_v7vem"]
+resource_name = "floor_tiles_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_wpcpq"),
+"name": "ambientCG/Tiles074/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_21nh3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwafo"]
+render_priority = 0
+shader = ExtResource("3_rlq5n")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("4_on0in")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("5_1w2qq")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("6_6fjb8")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wryek"]
+points = PackedVector3Array(1.01587, 0.015873, 1.01587, -1.01587, -0.015873, -1.01587, -1.01587, 0.015873, -1.01587, 1.01587, -0.015873, -1.01587, -1.01587, -0.015873, 1.01587, -1.01587, 0.015873, 1.01587, 1.01587, 0.015873, -1.01587, 1.01587, -0.015873, 1.01587)
+
+[node name="floor_tile2" type="Node3D"]
+
+[node name="Plane" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_v7vem")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_lwafo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Plane"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Plane/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_wryek")

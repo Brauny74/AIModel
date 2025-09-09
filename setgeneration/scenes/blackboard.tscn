@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8nxb2law1mac"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_i3d2x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wbyqp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7nlrx"]
+render_priority = 0
+shader = ExtResource("1_i3d2x")
+shader_parameter/albedo = Color(0.851769, 0.851769, 0.851769, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4847c"]
+render_priority = 0
+shader = ExtResource("1_i3d2x")
+shader_parameter/albedo = Color(0.329158, 0.329158, 0.329158, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1tq0"]
+size = Vector3(2.4, 1.4, 0.3)
+
+[node name="Blackboard" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.1, 0, 0, 0, 1.36, 0, 0, 0, 0.1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_wbyqp")
+surface_material_override/0 = SubResource("ShaderMaterial_7nlrx")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.31, 0, 0, 0, 0.136, 0, 0, 0, 0.15, 0, 0.1, 0.1)
+mesh = SubResource("BoxMesh_wbyqp")
+surface_material_override/0 = SubResource("ShaderMaterial_4847c")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.05)
+shape = SubResource("BoxShape3D_d1tq0")

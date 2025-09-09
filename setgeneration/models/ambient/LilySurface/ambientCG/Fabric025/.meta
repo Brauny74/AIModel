@@ -1,0 +1,30 @@
+{
+    "name": "Fabric025",
+    "id": "Fabric025",
+    "scraper": "AmbientCgScraper",
+    "fetchUrl": "https://ambientcg.com/view?id=Fabric025",
+    "thumbnail": "thumb.png",
+    "variants": [
+        "1K-JPG",
+        "2K-JPG",
+        "4K-JPG",
+        "8K-JPG",
+        "1K-PNG",
+        "2K-PNG",
+        "4K-PNG",
+        "8K-PNG"
+    ],
+    "custom": {
+        "variants_urls": [
+            "https://ambientcg.com/get?file=Fabric025_1K-JPG.zip",
+            "https://ambientcg.com/get?file=Fabric025_2K-JPG.zip",
+            "https://ambientcg.com/get?file=Fabric025_4K-JPG.zip",
+            "https://ambientcg.com/get?file=Fabric025_8K-JPG.zip",
+            "https://ambientcg.com/get?file=Fabric025_1K-PNG.zip",
+            "https://ambientcg.com/get?file=Fabric025_2K-PNG.zip",
+            "https://ambientcg.com/get?file=Fabric025_4K-PNG.zip",
+            "https://ambientcg.com/get?file=Fabric025_8K-PNG.zip"
+        ],
+        "thumbnail_url": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-PNG/Fabric025.png"
+    }
+}

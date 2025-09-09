@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=4 uid="uid://bqyqc8l6v7f3d"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_0xqe7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3q0tx"]
+resource_name = "wood"
+albedo_color = Color(0.952921, 0.798667, 0.660025, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_og1f0"]
+_surfaces = [{
+"aabb": AABB(0, 0, -0.0891, 0.486, 1.00953, 0.0891),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMAAwAEAAEAAgABAAQAAgAFAAAAAAAFAAYABgAFAAIABgADAAAABAAHAAIAAgAHAAYACAAHAAQABwAIAAYAAwAJAAQACQADAAYABAAKAAgACgAEAAkACwAGAAgABgALAAkACAAKAAwADAAKAAkACwAIAA0ADAANAAgADQAOAAsADgANAAwACQALAA4ADAAPAA4ADgAPAAkACQAPAAwA"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("//8AAAAAAAAQ8QAAAAAAABDxAAD//wAA/////wAAAAAQ8c74AAAAAP//AAD//wAA////////AAAQ8c74//8AAO4Ozvj//wAAAAD//wAAAADuDs74AAAAAAAA/////wAA7g4AAAAAAADuDgAA//8AAAAAAAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_q1as3"]
+resource_name = "doorwayOpen_Mesh doorwayOpen"
+_surfaces = [{
+"aabb": AABB(0, 0, -0.0891, 0.486, 1.00953, 0.0891),
+"attribute_data": PackedByteArray("AAC2d3cHtnd3B02DAABNg///TYP/f02D/3+2d///tnf//wAA//9Ng4f4TYOH+K8DdoevA/9/AAB2h02D/39Ng4hoAAD/fwAA/39Ng4hoTYN2l02D/39Ng/9/AAB2lwAA/38AAP9/TYOIeE2DiHivA3cHrwMAAAAAdwdNgwAATYOIeLZ3/3+2d/9/TYOIeE2Ddwe2d4h4tneIeE2DdwdNg3aXTYP/f02D/3+vA3aXrwOIaK8D/3+vA/9/TYOIaE2D"),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgACwAMAAgADQAIAAwADQAMAA4ADgAPAA0AEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAGwAcABgAHQAYABwAHQAcAB4AHgAfAB0AIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwA"),
+"material": SubResource("StandardMaterial3D_3q0tx"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(38.2677, 77.4907, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("//8AAAAA//8Q8QAAAAD//xDxAAD///////8AAP//////////////vwAA//////+/AAD//wAA/7//////AAD/v////////wCA//8AAP//AIAQ8QAA//8AgBDxzvj//wCA7g7O+P//AIAAAP////8AgO4OAAD//wCAAAAAAP//AIAAAP//AAD/vwAA//////+/AAAAAP///78AAAAAAAD/v///AAAAAP+///8AAP///7//////////v/////8AAP+/AAD//wAA//8AAAAAAAD//+4OAAAAAP//7g7O+AAA//8Q8c74AAD///////8AAP//EPEAAAAA/////wAAAAD//+4OAAAAAP//AAAAAAAA//8AAAAA/////+4OAAD/////EPHO+AAA///uDs74AAD//+4Ozvj/////EPHO+P/////uDgAAAAD/v+4OAAD///+/7g7O+P///7/uDs74AAD/vxDxzvgAAP+/EPHO+P///78Q8QAA////vxDxAAAAAP+//3//P/9//z//f/8//3//P////3////9/////f////3//f////3////9/////f////3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9//v//f/7//3////9/////f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_og1f0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xqe7"]
+render_priority = 0
+shader = ExtResource("1_0xqe7")
+shader_parameter/albedo = Color(0.952921, 0.798667, 0.660025, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iw4gv"]
+size = Vector3(0.486, 1.00953, 0.0891)
+
+[node name="doorwayOpen" type="Node3D"]
+
+[node name="doorwayOpen(Clone)" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_q1as3")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_0xqe7")
+
+[node name="@StaticBody3D@48641" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@48642" type="CollisionShape3D" parent="@StaticBody3D@48641"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.243, 0.504766, -0.04455)
+shape = SubResource("BoxShape3D_iw4gv")

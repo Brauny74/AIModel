@@ -1,0 +1,76 @@
+[gd_scene load_steps=8 format=4 uid="uid://csfy13t1ouk52"]
+
+[ext_resource type="Texture2D" uid="uid://derobme58hgja" path="res://models/Objects_Interior(Village)_Demo/bookcase_2_Bookcase_02.png" id="1_6othb"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_ojit0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i46uq"]
+resource_name = "Bookcase_02.001"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_6othb")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_me0jt"]
+_surfaces = [{
+"aabb": AABB(-0.831435, -0.899111, -0.292049, 1.66234, 1.89384, 0.716785),
+"format": 34896613377,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEABAADAAEAAwAFAAIABAAGAAMABwACAAUABwAAAAIACAAEAAAABwAJAAAAAAAJAAoAAAAKAAgACwAKAAkACAAKAAsACwAJAAwABwAMAAkACAANAAQADQAGAAQACAALAA4ADQAIAA4ADAAPAAsADgALAA8AEAAMAAcABQAQAAcADAARAA8AEAARAAwADgAPABIADQAOABMADQATAAYAEgAPABQAFAAPABEADgASABUAEgAUABUAEwAOABYADgAVABYAFQAUABcAFQAXABYAFAARABgAFwAUABgAGQAYABEAGQARABAAFwAYABoAGQAQABsABQAbABAAGQAbABwAHQAYABkAHQAZABwAHQAaABgAHgAcABsAHQAcAB4AHgAbAAUAHwAaAB0AHgAfAB0AGgAgABcAFgAXACAAGgAhACAAHwAhABoAIgAgACEAFgAgACIAIgAhAB8AIwAWACIAJAAiAB8AIwAiACQAEwAWACMAJAAfACUAJQAjACQAJQAfACYAHgAmAB8AJQAnACMAEwAjACcAEwAnAAYAJQAmACgAKAAmAB4AKAAnACUABgAnACkAKAApACcAKAAeACkABgApAAMAKQAeAAUAKQAFAAMA"),
+"name": "Bookcase_02.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("AACzUmGYAAAAAP//AAAAAAAA//9hmAAAV0n//wAAAAAAAI9oAAAAANpA//9hmAAAV0mPaAAAAADaQLNSYZgAAAAAAAAopQAAAACzUonVAAAAAAAAidUAAGE3AACJ1QAAYTezUonVAAAAAAAAAAAAAFdJAAAopQAAzDcAAP//AADaQLNS18IAAMw3s1L//wAAPFMAAHTxAABXSQAAAAAAAIPJAAD//wAA/68AAHTxAADjuQAAKKUAAO3JAACJ1QAAg8mzUv//AAB0wLNS18IAAO3Js1KJ1QAA2kD//9fCAAB0wP//18IAAHTAs1JhmAAAdMD//2GYAAD//7NSYZgAAP//AACJ1QAA//+zUonVAAD//wAAKKUAAOO5AAAAAAAA//8AAAAAAAD//49oAAAAAP////9hmAAA47mPaAAAAAD/////AAAAAOO5//8AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_aflpi"]
+resource_name = "bookcase_2_Bookcase_02_001"
+_surfaces = [{
+"aabb": AABB(-0.831435, -0.899111, -0.292049, 1.66234, 1.89384, 0.716785),
+"attribute_data": PackedByteArray("w4Zkmaapy/7Dhsv+pqkvpheHAGmmqQBpUzHrTwYFEEEGBetPUzEQQQqrNqUChkT7CqtE+wKGypgKq8tpAobKmMqFy2n9MzMBTFWaZv0zmmZMVTMBMwEvpjUlAGkzAQBpNSUvpjMBy/41Jcv+xrhScYXa/pbGuP6Whdqvdca4hDeF2iU07OOvdezjJTTGuIIThdqCEz24t4+n1HVuPbh1bqfUt4/63LeP+tyadsjh+WnI4ek/p9RtOz24dW49uG07+tyadknkanbI4flpSeRXNMjh6T/I4ek/+twnNEnkVzSn1G07+tyiG6fUohsgJfamlQGP+iAlj/qVAfamICU8bZUBPG0GBeZPUzEKQVMx5k8GBQpBxnj+dyJzIGrGeCBqInP4ddx0/nc4bw523HRIkzhvOJXGeEiTInNOlcZ43qAic96gxFYZqnMtbenEVm3pcy0ZqsRWXn5zLV5+WQSXZWEyiD9hMpdlWQSIP4AxVBtjBipBYwZUG4AxKkFP+sv+xrhkmU/6ZJnGuMv+OHjFq7BoTQQ4eE0EsGjFqzh4TQSwaMWrOHjFq7BoTQSZrBZpG7eKmNOpipgbtxZpIjUqZr5V1gAiNdYAvlUqZj24bTun1KIbPbiiG6fUbTvUqGSZX7YAaairAGlftmSZMwGaZpcxwhuXMZpmMwHCGw=="),
+"format": 34896613399,
+"index_count": 240,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAHAAgABgAJAAcACgALAAwACgANAAsADgAPAAoADgAQAA8AEQASABMAEQAUABIAFQAWABcAFQAYABYAGQAYABUAGQAaABgAGwAcAB0AGwAeABwAHwAeABsAHwAgAB4AIAAhAB4AIAAiACEAIwAgAB8AIwAkACAAJQAmACcAJQAoACYAKAApACoAKAAqACYAJgArACwAJgAsAC0ALgAmAC0ALgAtAC8AJgAwADEAJgAxADIAMgAxADMAMgAzADQANQA2AC0ANQA3ADYAOAA2ADkAOAA5ADoAOwA8AD0AOwA+ADwAPwA+ADsAPwBAAD4AQQBCAEMAQQBEAEIARQBGAEcARQBIAEYASQBIAEUASQBKAEgASwBKAEkASwBMAEoATQBMAEsATQBOAEwATwBOAE0ATwBQAE4AUQBSAFMAUQBUAFIAVQBUAFEAVQBWAFQAVwBYAFkAVwBaAFgAWwBcAF0AWwBeAFwAXwBgAGEAXwBiAGAAYwBkAGUAYwBmAGQAZwBoAGkAZwBqAGgAawBsAG0AawBuAGwAbwBwAHEAbwByAHAAcwB0AHUAcwB2AHQAdwB4AHkAdwB6AHgAewB8AH0AewB+AHwA"),
+"material": SubResource("StandardMaterial3D_i46uq"),
+"name": "Bookcase_02.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 127,
+"vertex_data": PackedByteArray("AACzUmGY//8AAP//AAD//wAA//9hmP//AACPaAAA//8AAAAAKKX//wAAAAAAAP//YTezUonVMivMNwAA//8yK2E3AACJ1TIrzDezUv//Miv//49oAAD/P/////9hmP8//////wAA/z///7NSYZj/P///AAAAAP8///+zUmGY/z///wAAKKX/P9pAs1JhmP//AAD//2GY///aQP//YZj//wAAs1JhmP////+PaAAAAADjuQAAAAAAAP//AAAAAAAA47mPaAAAAAD/////AAAAAOO5//8AAAAAV0n//wAAVNUAAP//YZhU1QAA//8AAFTV2kD//2GYVNXjuf//AABU1XTA//9hmFTV2kD//9fCVNV0wP//18JU1f////8AAFTV/////2GYVNUAAAAAAACqKldJAAAopaoqV0kAAAAAqioAAAAAKKWqKgAAAACJ1aoqYTcAAInVqio8UwAAdPGqKv+vAAB08aoq47kAACilqipXSQAAAACqKuO5AAAAAKoqYTcAAInVqirMNwAA//+qKjxTAAB08aoqg8kAAP//qir/rwAAdPGqKv+vAAB08aoq7ckAAInVqiqDyQAA//+qKuO5AAAopaoq//8AAInVqir//wAAKKWqKgAAj2gAAAAAV0n//wAAAAAAAP//AAAAAFdJj2gAAAAAAAAAAAAAAABXSQAAAAAAAO3JAACJ1czUg8mzUv//zNTtybNSidXM1IPJAAD//8zU2kCzUmGYVNUAALNSidVU1QAAs1JhmFTVYTezUonVVNXaQLNS18JU1cw3s1L//1TVdMCzUtfCVNWDybNS//9U1XTAs1JhmFTV7cmzUonVVNX//7NSYZhU1f//s1KJ1VTVV0mPaAAAAADjuf//AAAAAFdJ//8AAAAA47mPaAAAAABXSQAAAAAAAOO5AAAAAAAAYTcAAInV/78AALNSidX/v2E3s1KJ1f+/AAAAAInV/7/tybNSidX/v///AACJ1f+/7ckAAInV/7///7NSidX/v3TAs1LXwgCA2kD//9fCAIB0wP//18IAgNpAs1LXwgCAdMCzUmGY/790wP//18L/v3TA//9hmP+/dMCzUtfC/7/aQP//YZgAANpAs1LXwgAA2kCzUmGYAADaQP//18IAAP//AAAopf////+zUonV/////7NSYZj/////AACJ1f//dMD//2GY/n///7NSYZj+f3TAs1JhmP5//////2GY/n/juQAAAACqKv//AAAopaoq//8AAAAAqirjuQAAKKWqKgAAs1JhmP8/AAAAAInV/z8AAAAAKKX/PwAAs1KJ1f8/g8kAAP///7/MN7NS////v4PJs1L///+/zDcAAP///7//P/9//z//f/8//3//P/9//z//f/8//3+n1afVp9Wn1afVp9Wn1afV/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9//3//f/9//3//f/9//3//f////3////9/////f////3////9///+qqqqqqaqqqqqqqqqpqqqqqaqqqqmqqqqqqqqqqqqqqqmqqqqpqqqqqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1f9/////f////3////9/////f////3///1cqVypXKlcqVypXKlcqVypU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqipU1aoqVNWqKlTVqir/f////3/+//9//v//f////3/+//9//v////////////////////////////////////////////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA/z//f/8//3//P/9//z//f/+//3//v/9//7//f/+//3//f////3////9/////f///qipU1aoqVNWqKlTVqipU1f9/////f////3////9/////////////////////////")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_me0jt")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6othb"]
+render_priority = 0
+shader = ExtResource("2_ojit0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_6othb")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ojit0"]
+size = Vector3(1.66234, 2, 0.8)
+
+[node name="bookcase_2" type="Node3D"]
+
+[node name="Bookcase_02" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_aflpi")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_6othb")
+
+[node name="@StaticBody3D@28700" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@28701" type="CollisionShape3D" parent="@StaticBody3D@28700"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0530801, 0.0416075)
+shape = SubResource("BoxShape3D_ojit0")

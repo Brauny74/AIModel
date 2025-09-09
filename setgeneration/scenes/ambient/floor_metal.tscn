@@ -1,0 +1,83 @@
+[gd_scene load_steps=9 format=3 uid="uid://0jvm0528y5wh"]
+
+[ext_resource type="Texture2D" uid="uid://oivoxbsem1mf" path="res://models/ambient/floor_metal_DiamondPlate008C_1K-JPG_Color.jpg" id="1_gk2a2"]
+[ext_resource type="Texture2D" uid="uid://xjbx31iho57b" path="res://models/ambient/floor_metal_DiamondPlate008C_1K-JPG_Metalness-DiamondPlate008C_1K-JPG_Roughness.png" id="2_3cspr"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_mrdp3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyl68"]
+resource_name = "ambientCG/DiamondPlate008C/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_gk2a2")
+metallic = 1.0
+metallic_texture = ExtResource("2_3cspr")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_3cspr")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_14u83"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "ambientCG/DiamondPlate008C/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2fgkc"]
+resource_name = "floor_metal_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_cyl68"),
+"name": "ambientCG/DiamondPlate008C/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_14u83")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gk2a2"]
+render_priority = 0
+shader = ExtResource("3_mrdp3")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_gk2a2")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("2_3cspr")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("2_3cspr")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3cspr"]
+size = Vector3(2, 1e-05, 2)
+
+[node name="floor_metal" type="Node3D"]
+
+[node name="Plane" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_2fgkc")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_gk2a2")
+
+[node name="@StaticBody3D@29826" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@29827" type="CollisionShape3D" parent="@StaticBody3D@29826"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5e-06, 0)
+shape = SubResource("BoxShape3D_3cspr")

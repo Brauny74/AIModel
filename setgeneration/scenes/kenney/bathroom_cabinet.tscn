@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3d4pu34ns4qn"]
+
+[ext_resource type="PackedScene" uid="uid://dd2k8vp271f46" path="res://models/kenney furniture/bathroomCabinet.glb" id="1_i4rv1"]
+
+[node name="bathroomCabinet" instance=ExtResource("1_i4rv1")]
+
+[node name="bathroomCabinet(Clone)" parent="." index="0"]
+layers = 3
+
+[node name="door" parent="bathroomCabinet(Clone)" index="0"]
+layers = 3

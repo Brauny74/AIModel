@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3 uid="uid://bysidwsrab1m8"]
+
+[ext_resource type="Texture2D" uid="uid://coklkt7xobjod" path="res://models/ambient/floor_fabric_Fabric025_1K-JPG_Color.jpg" id="1_8dbin"]
+[ext_resource type="Texture2D" uid="uid://dklur6ki82dfs" path="res://models/ambient/floor_fabric_Fabric025_1K-JPG_Roughness.png" id="2_xt8bj"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_whr8r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_82g7v"]
+resource_name = "ambientCG/Fabric025/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_8dbin")
+metallic_texture = ExtResource("2_xt8bj")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_xt8bj")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_cvthh"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "ambientCG/Fabric025/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_d2hnw"]
+resource_name = "floor_fabric_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_82g7v"),
+"name": "ambientCG/Fabric025/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_cvthh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dbin"]
+render_priority = 0
+shader = ExtResource("3_whr8r")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_8dbin")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("2_xt8bj")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("2_xt8bj")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xt8bj"]
+size = Vector3(2, 1e-05, 2)
+
+[node name="floor_fabric" type="Node3D"]
+
+[node name="Plane" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_d2hnw")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_8dbin")
+
+[node name="@StaticBody3D@29824" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@29825" type="CollisionShape3D" parent="@StaticBody3D@29824"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5e-06, 0)
+shape = SubResource("BoxShape3D_xt8bj")

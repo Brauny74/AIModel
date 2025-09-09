@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=4 uid="uid://xld0vlppfx2w"]
+
+[ext_resource type="Texture2D" uid="uid://da14ljut8jyrk" path="res://models/ambient/wall_cement_Concrete012_1K-JPG_Color.jpg" id="1_jiyki"]
+[ext_resource type="Texture2D" uid="uid://bomi3e7x601a7" path="res://models/ambient/wall_cement_Concrete012_1K-JPG_Roughness.png" id="2_r548p"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_v14ju"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nm0fh"]
+resource_name = "ambientCG/Concrete012/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_jiyki")
+metallic_texture = ExtResource("2_r548p")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_r548p")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l2sk3"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.02, 2, 2, 0.04),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "ambientCG/Concrete012/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kqcyn"]
+resource_name = "wall_cement_Cube_002"
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.02, 2, 2, 0.04),
+"attribute_data": PackedByteArray("bsD2qv//coD///aqbsBygN6AcoBuwO5VbsBygN6A7lXegP//bsB61W7A///egHrVTUH2qt6AcoDegPaqTUFygN6A9qpuwHKAbsD2qt6AcoDegHrVbsD2qm7AetXegPaq"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_nm0fh"),
+"name": "ambientCG/Concrete012/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(3.92014, 5.86084, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_l2sk3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dy6nn"]
+render_priority = 0
+shader = ExtResource("3_v14ju")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_jiyki")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("2_r548p")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("2_r548p")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3dp03"]
+size = Vector3(2, 2, 0.04)
+
+[node name="wall_cement" type="Node3D"]
+
+[node name="Cube" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_kqcyn")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_dy6nn")
+
+[node name="@StaticBody3D@29836" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@29837" type="CollisionShape3D" parent="@StaticBody3D@29836"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_3dp03")

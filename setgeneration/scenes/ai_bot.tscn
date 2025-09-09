@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://cs67x80arkhrp"]
+
+[ext_resource type="PackedScene" uid="uid://bhjkccx1xw52k" path="res://models/bot.glb" id="1_4d8kc"]
+[ext_resource type="Script" uid="uid://cko54flbr6cpe" path="res://scenes/ai_bot.gd" id="1_fkgjq"]
+[ext_resource type="Script" uid="uid://wwy8gj5s8180" path="res://scenes/camera_control.gd" id="2_dxq27"]
+[ext_resource type="AudioStream" uid="uid://bjmbd7id8syjh" path="res://beep-329314.mp3" id="4_6w5m7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxq27"]
+size = Vector3(0.110644, 0.0604362, 0.179614)
+
+[node name="AIBot" type="CharacterBody3D"]
+script = ExtResource("1_fkgjq")
+
+[node name="bot" parent="." instance=ExtResource("1_4d8kc")]
+transform = Transform3D(0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0112668, 0.0272281, 0.0319099)
+shape = SubResource("BoxShape3D_dxq27")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.25
+target_desired_distance = 0.25
+
+[node name="Cameras" type="Node3D" parent="."]
+script = ExtResource("2_dxq27")
+
+[node name="Camera3D_World" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.0870317, 0.127849)
+cull_mask = 1
+fov = 84.9151
+
+[node name="Camera3D_Mask" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.0870317, 0.127849)
+cull_mask = 2
+fov = 84.9151
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_6w5m7")
+
+[connection signal="navigation_finished" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_navigation_finished"]
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

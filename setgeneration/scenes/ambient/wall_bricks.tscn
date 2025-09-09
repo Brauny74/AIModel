@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=4 uid="uid://bnc5h00jefpv1"]
+
+[ext_resource type="Texture2D" uid="uid://co03mfyxdhn5n" path="res://models/ambient/wall_bricks_Bricks071_1K-JPG_Color.jpg" id="1_blm4b"]
+[ext_resource type="Texture2D" uid="uid://buub0x5s7vujy" path="res://models/ambient/wall_bricks_Bricks071_1K-JPG_Roughness.png" id="2_wlgnj"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_2pyq5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yhk0v"]
+resource_name = "ambientCG/Bricks071/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_blm4b")
+metallic_texture = ExtResource("2_wlgnj")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_wlgnj")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7ftlv"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.02, 2, 2, 0.04),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "ambientCG/Bricks071/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lv5ij"]
+resource_name = "wall_bricks_Cube_002"
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.02, 2, 2, 0.04),
+"attribute_data": PackedByteArray("C4D+vwXA/v8LgP//BcD+vwXA/X////6/BcD+v////X8XAP1/EUD+vxcA/r8RQP1/C4D8PwXA/X8LgP1/BcD8PwuA/X8FwP6/C4D+vwXA/X8RQP1/C4D+vxFA/r8LgP1/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_yhk0v"),
+"name": "ambientCG/Bricks071/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(3.99024, 3.98859, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAAVNUAAP////9U1QAA//8AAFTV////////VNX//wAA/////wAA//////////////////8AAAAA/////wAAAAD/////AAD//wAA//8AAP///////wAAAAAAAP//AAAAAAAAVNX//wAA//9U1f//AAAAAFTVAAAAAP//VNX//wAAAAD//////////////////wAA/////wAA/////wAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP//qqqpqqmqqqqpqqqqqqqpqv9//3//f/9//3//f/9//3//P/9//z//f/8//3//P/9/qipU1aoqVNWqKlTVqipU1f+//3//v/9//7//f/+//3////9/////f////3/+//9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_7ftlv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blm4b"]
+render_priority = 0
+shader = ExtResource("3_2pyq5")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_blm4b")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("2_wlgnj")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("2_wlgnj")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wlgnj"]
+size = Vector3(2, 2, 0.04)
+
+[node name="wall_bricks" type="Node3D"]
+
+[node name="Cube" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_lv5ij")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_blm4b")
+
+[node name="@StaticBody3D@29834" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@29835" type="CollisionShape3D" parent="@StaticBody3D@29834"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_wlgnj")

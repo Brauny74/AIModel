@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=4 uid="uid://5inwxlojeost"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_35mg5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia4yd"]
+resource_name = "wood"
+albedo_color = Color(0.952921, 0.798667, 0.660025, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_gofqa"]
+_surfaces = [{
+"aabb": AABB(0, -5.63993e-18, -0.55, 0.55, 0.05, 0.55),
+"format": 34896613377,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAgAEAAAABQAEAAIAAAAEAAUAAgADAAUABQAGAAAABwABAAAAAQAHAAMAAAAGAAcAAwAIAAUACAADAAcACQAGAAUABQAIAAkABgAJAAcABwAJAAgA"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("AAD//wAAAAAAAP////8AAAAAAAD//wAAc9EAAP//AAAAAAAAAAAAAP//AAAAAAAA/////wAAAABz0f////8AAP//AABz0QAA/////3PRAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1nx11"]
+resource_name = "floorCorner_Mesh floorCorner"
+_surfaces = [{
+"aabb": AABB(0, -5.63993e-18, -0.55, 0.55, 0.05, 0.55),
+"attribute_data": PackedByteArray("AAD+ef9//nn/fzKGAAAyhrnoMob/fzKG/38AAP//AAD//8ttAAAAAP9/AAD/fzKGRRcyhgAAy23/f/55/38yhgAAMoYAAP55uegyhv9/Mob/f/55uej+ef//MoZFlzKGRZf+ef///nn26jKGDMoyhgzK/nn26v55"),
+"format": 34896613399,
+"index_count": 48,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQABwAIAAQACQAKAAsACwAMAAkADAANAAkADgAPABAAEAARAA4AEgATABQAFAAVABIAFgAXABgAGAAZABYAGgAbABwAHAAdABoA"),
+"material": SubResource("StandardMaterial3D_ia4yd"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(43.3071, 41.3071, 0, 0),
+"vertex_count": 30,
+"vertex_data": PackedByteArray("AAD//wAA/78AAP//////vwAAAAD///+/AAAAAAAA/79z0f//////vwAA//////+/AAD//wAA/7//////AAD/v/////9z0f+///8AAAAA//8AAAAAAAD//wAAAAD/////c9EAAP///////wAAc9H//wAA//8AAP//AAAAAAAA/////wAAAAD///////8AAP//c9EAAP//AIAAAAAA//8AgAAA/////wCAc9H/////AID//wAAAAD/v///AABz0f+//////3PR/7//////AAD/v///AABz0f+fc9EAAP///59z0f//////n/////9z0f+f/3////9/////f////3///////3////9/////f////3////9//3//P/9//z//f/8//3//P/9//z//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_gofqa")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_35mg5"]
+render_priority = 0
+shader = ExtResource("1_35mg5")
+shader_parameter/albedo = Color(0.952921, 0.798667, 0.660025, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gbnx"]
+size = Vector3(0.55, 0.05, 0.55)
+
+[node name="floorCorner" type="Node3D"]
+
+[node name="floorCorner(Clone)" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_1nx11")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_35mg5")
+
+[node name="@StaticBody3D@48646" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@48647" type="CollisionShape3D" parent="@StaticBody3D@48646"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 0.025, -0.275)
+shape = SubResource("BoxShape3D_3gbnx")

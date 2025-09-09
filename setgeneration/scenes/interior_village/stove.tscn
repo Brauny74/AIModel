@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://dun0t04wpg7k2"]
+
+[ext_resource type="PackedScene" uid="uid://7076hbj2woev" path="res://models/Objects_Interior(Village)_Demo/stove.glb" id="1_8bifi"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_pqhff"]
+[ext_resource type="Texture2D" uid="uid://bipyfdrkespa7" path="res://models/Objects_Interior(Village)_Demo/Models/Stove.jpg" id="3_jm0i1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ymx1i"]
+render_priority = 0
+shader = ExtResource("2_pqhff")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("3_jm0i1")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24y23"]
+size = Vector3(0.8, 1.09497, 0.694287)
+
+[node name="stove" instance=ExtResource("1_8bifi")]
+
+[node name="Stove" parent="." index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ymx1i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98023e-08, 0.0294189, 0.014624)
+shape = SubResource("BoxShape3D_24y23")

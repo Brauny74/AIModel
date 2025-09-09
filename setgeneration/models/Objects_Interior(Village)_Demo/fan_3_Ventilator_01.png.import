@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://iiy28ytgkx3r"
+path.s3tc="res://.godot/imported/fan_3_Ventilator_01.png-fbd98ee017c2beccf08cfdfe5cb0194e.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "f1ff7bef255444773e35b84772f56903"
+}
+
+[deps]
+
+source_file="res://models/Objects_Interior(Village)_Demo/fan_3_Ventilator_01.png"
+dest_files=["res://.godot/imported/fan_3_Ventilator_01.png-fbd98ee017c2beccf08cfdfe5cb0194e.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

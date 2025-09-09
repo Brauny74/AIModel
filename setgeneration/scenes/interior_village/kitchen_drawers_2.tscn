@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=4 uid="uid://r4g7mvu2wwmq"]
+
+[ext_resource type="Texture2D" uid="uid://c4ku516eb3hk" path="res://models/Objects_Interior(Village)_Demo/kitchen_drawers_2_Cupboard_01.png" id="1_xbftn"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_cdidn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gws8i"]
+resource_name = "Cupboard_01.002"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_xbftn")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_24v6i"]
+_surfaces = [{
+"aabb": AABB(-0.312822, -0.312822, -1.26043, 0.379326, 0.880222, 1.57325),
+"format": 34896613377,
+"index_count": 66,
+"index_data": PackedByteArray("AAABAAIAAwAAAAIAAAAEAAEAAQAEAAUAAQAFAAYABwAGAAUACAAFAAQABwAFAAgACAAEAAAACAAJAAcAAAAKAAgACAAKAAkAAwALAAAADAAJAAoAAAAMAAoACwAMAAAADAANAAkAAwAOAAsACwAOAAwADgANAAwAAwAPAA4ADgAPAA0A"),
+"name": "Cupboard_01.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("////f+OJAAAAAP9/AAAAAAAA/3/jiQAAAAAAAOOJAAD///9/AAAAAP////8AAAAAAAD//wAAAAAAAP//44kAAP/////jiQAAAAD/////AAD///////8AAP//AADjiQAA////f///AAAAAP9///8AAP//AAD//wAAAAAAAP//AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_47rft"]
+resource_name = "kitchen_drawers_2_Cupboard_01_001"
+_surfaces = [{
+"aabb": AABB(-0.312822, -0.312822, -1.26043, 0.379326, 0.880222, 1.57325),
+"attribute_data": PackedByteArray("TfhCtp3JQradyUK2TfhCtv//XsD0gL2A//+9gPSAXsD/////9ID//034QradyYOJTfiDiZ3JQrZN+ALjnckC453JRIxN+BDWTfhEjJ3JENZN+ESMnckQ1p3JRIxN+BDWTfgcNp3JHDadyQLjTfhCtp3JQrZN+ALjnclCtk34g4mdyYOJTfhCtjG3eoa3ijXNt4p6hjG3Nc0="),
+"format": 34896613399,
+"index_count": 66,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAHAAQACAAJAAcACgALAAwACgANAAsADgANAAoADgAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAFgAYABQAFgAZABgAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMA"),
+"material": SubResource("StandardMaterial3D_gws8i"),
+"name": "Cupboard_01.002",
+"primitive": 3,
+"uv_scale": Vector4(1.99743, 1.98846, 0, 0),
+"vertex_count": 38,
+"vertex_data": PackedByteArray("////f+OJ/78AAP9/AAD/vwAA/3/jif+/////fwAA/7////9/44n/v/////////+//////+OJ/7////9/////v///AADjif+///8AAP///7////9///8AgAAA/////wCA////////AIAAAP9///8AgP//AAD//wCAAAAAAP//AIAAAAAA44n/P///AAD///8///8AAOOJ/z8AAAAA////P//////jif+/AAD//////78AAP//44n/v/////////+//////wAA/78AAP//AAD/vwAAAADjiQAA////f+OJAAAAAP9/44kAAP//AADjiQAAAAD/fwAAAAD/////AAAAAAAA//8AAAAA////fwAAAAD/////44lU1f///38AAFTV////f+OJVNX/////AABU1QAA/38AAP9/AAD/fwAA/3//fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3////9///8AAP9/AAD/fwAA/38AAP9/////f////3////9/////f/7//3/+//9/////f////3////9/////f////3////9/////f////3+qKqoqqiqqKqoqqiqqKqoq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_24v6i")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xbftn"]
+render_priority = 0
+shader = ExtResource("2_cdidn")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_xbftn")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cdidn"]
+size = Vector3(1.57981, 0.900317, 0.4)
+
+[node name="kitchen_drawers_2" type="Node3D"]
+
+[node name="Cupboard_01_002" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.78814e-07, 0, -1, 0, 1, 0, 1, 0, 1.78814e-07, 0, 0, 0)
+layers = 3
+mesh = SubResource("ArrayMesh_47rft")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_xbftn")
+
+[node name="@StaticBody3D@28754" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@28755" type="CollisionShape3D" parent="@StaticBody3D@28754"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.479929, 0.135543, -0.120225)
+shape = SubResource("BoxShape3D_cdidn")

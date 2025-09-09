@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://dkfceev74nrnx"]
+
+[ext_resource type="PackedScene" uid="uid://chujw72iix3dg" path="res://models/ambient/floor_fabric_2.glb" id="1_2qstb"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_xjb0p"]
+[ext_resource type="Texture2D" uid="uid://i0fbtfnfeowm" path="res://models/ambient/floor_fabric_2_Carpet015_1K-JPG_Color.jpg" id="3_orfk6"]
+[ext_resource type="Texture2D" uid="uid://jsy6dklu6tt2" path="res://models/ambient/floor_fabric_2_Carpet015_1K-JPG_Roughness.png" id="4_ou3ia"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v4s7f"]
+render_priority = 0
+shader = ExtResource("2_xjb0p")
+shader_parameter/albedo = Color(0.0980392, 0.701961, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("3_orfk6")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("4_ou3ia")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="floor_fabric_2" instance=ExtResource("1_2qstb")]
+
+[node name="Plane" parent="." index="0"]
+layers = 3
+surface_material_override/0 = SubResource("ShaderMaterial_v4s7f")

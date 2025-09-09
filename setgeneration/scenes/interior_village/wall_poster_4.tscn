@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=4 uid="uid://c14m7jnmfqo54"]
+
+[ext_resource type="Texture2D" uid="uid://cl6yiyj31hxai" path="res://models/Objects_Interior(Village)_Demo/wall_poster_4_Paintings.jpg" id="1_07p2b"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_5345u"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fvee5"]
+resource_name = "Paintings.006"
+cull_mode = 2
+albedo_texture = ExtResource("1_07p2b")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_31fao"]
+_surfaces = [{
+"aabb": AABB(-0.461624, -0.474121, -0.0657611, 0.923248, 0.951689, 0.0590269),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Paintings.006",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pmefq"]
+resource_name = "wall_poster_4_Painting_001"
+_surfaces = [{
+"aabb": AABB(-0.461624, -0.474121, -0.0657611, 0.923248, 0.951689, 0.0590269),
+"attribute_data": PackedByteArray("gR+9GRkg1BCBH9QQGSC9GcgXvRkUIdQQyBfUEBQhvRkZIL0ZgR/UEBkg1BCBH70ZqFiQUpME/AGoWPwBkwSQUsgXBhIUIZMSFCEGEsgXkxIUIQYSyBeTEsgXBhIUIZMS"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_fvee5"),
+"name": "Paintings.006",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAP//AAAAAP+//////////7//////AAD/v///AAD///+///8AAP//AIAAAP////8AgP///////wCAAAAAAP//AIAAAAAAAAD/P///AAD///8///8AAAAA/z8AAAAA////P/////8AAP+/AAD//////78AAP//AAD/v/////////+//z//f/8//3//P/9//z//f////3////9/////f////3//fwAA/38AAP9/AAD/fwAA/3////9/////f////3///wAA/38AAP9/AAD/fwAA/3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_31fao")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_07p2b"]
+render_priority = 0
+shader = ExtResource("2_5345u")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_07p2b")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5345u"]
+size = Vector3(0.923248, 0.951689, 0.1)
+
+[node name="wall_poster_4" type="Node3D"]
+
+[node name="Painting" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_pmefq")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_07p2b")
+
+[node name="@StaticBody3D@28786" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@28787" type="CollisionShape3D" parent="@StaticBody3D@28786"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0295134)
+shape = SubResource("BoxShape3D_5345u")

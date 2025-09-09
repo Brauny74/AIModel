@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=4 uid="uid://bv5n3044oh2jc"]
+
+[ext_resource type="Texture2D" uid="uid://b4d3a50wr4eap" path="res://models/assetpack/box_01_box_01.png" id="1_sklg4"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_r8te0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0m613"]
+resource_name = "Box_Industry_Food"
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_sklg4")
+texture_filter = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pb3fe"]
+_surfaces = [{
+"aabb": AABB(-0.18288, -0.18288, -0.18288, 0.36576, 0.36576, 0.36576),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAAAEAAEAAgAFAAMAAgABAAUAAAADAAYABgAEAAAABgADAAUAAQAEAAcABgAHAAQAAQAHAAUABgAFAAcA"),
+"name": "Box_Industry_Food",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/v8AAAAAAAAAAAAA/v8AAP7/AAD+/wAA/v//////AAAAAAAAAAAAAAAA///+/wAA/////wAAAAAAAP//AAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l0mxq"]
+resource_name = "box_01_Cube"
+_surfaces = [{
+"aabb": AABB(-0.18288, -0.18288, -0.18288, 0.36576, 0.36576, 0.36576),
+"attribute_data": PackedByteArray("86mhrB5W1v/zqdb/HlahrPOp0AEeVhhUHlbQAfOpGFT6/5qq+atfVvr/X1b5q5qq86m4qh5WVVbzqVVWHla4qjNU46onAFVWM1RVVicA46rs/3pUCqx4Aez/eAEKrHpU"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_0m613"),
+"name": "Box_Industry_Food",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/v8AAAAA/z8AAAAA/v//P/7/AAD+//8/AAAAAAAA/z//////AAD/vwAA///+//+/AAD//wAA/7/+////////v/7/AAAAAP+//v///////7//////AAD/v/7/AAD+//+//v8AAP7/AIAAAP///v8AgP7//////wCAAAAAAP7/AIAAAAAA/v//vwAA//8AAP+/AAD///7//78AAAAAAAD/v/////8AAP//AAAAAAAA///+/wAAAAD//wAA//8AAP//AAD/fwAA/38AAP9/AAD/f/7//3/+//9//v//f////3//fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9/////f////3////9///////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_pb3fe")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2c0rp"]
+render_priority = 0
+shader = ExtResource("2_r8te0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_sklg4")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pu887"]
+size = Vector3(0.36576, 0.367657, 0.4)
+
+[node name="box_01" type="Node3D"]
+
+[node name="Box_Industry_Food" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_l0mxq")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_2c0rp")
+
+[node name="@StaticBody3D@49240" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@49241" type="CollisionShape3D" parent="@StaticBody3D@49240"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00184019, 0)
+shape = SubResource("BoxShape3D_pu887")

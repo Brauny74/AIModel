@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3 uid="uid://c4raw3oj7jn1w"]
+
+[ext_resource type="Texture2D" uid="uid://bgnl3q7p56c8k" path="res://models/ambient/floor_tera_Terrazzo019S_1K-JPG_Color.jpg" id="1_jet17"]
+[ext_resource type="Texture2D" uid="uid://c5jd0gj6p8so1" path="res://models/ambient/floor_tera_Terrazzo019S_1K-JPG_Roughness.png" id="2_0vt3c"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_6m4qp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pyno"]
+resource_name = "ambientCG/Terrazzo019S/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_jet17")
+metallic_texture = ExtResource("2_0vt3c")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_0vt3c")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w8tmv"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "ambientCG/Terrazzo019S/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3lfd2"]
+resource_name = "floor_tera_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_6pyno"),
+"name": "ambientCG/Terrazzo019S/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_w8tmv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf3fx"]
+render_priority = 0
+shader = ExtResource("3_6m4qp")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_jet17")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("2_0vt3c")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("2_0vt3c")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6v3yq"]
+size = Vector3(2, 1e-05, 2)
+
+[node name="floor_tera" type="Node3D"]
+
+[node name="Plane" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_3lfd2")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_rf3fx")
+
+[node name="@StaticBody3D@29828" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@29829" type="CollisionShape3D" parent="@StaticBody3D@29828"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5e-06, 0)
+shape = SubResource("BoxShape3D_6v3yq")

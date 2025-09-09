@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://csv7f7mvel32o"]
+
+[ext_resource type="PackedScene" uid="uid://casg072u52c11" path="res://models/Objects_Interior(Village)_Demo/counter_1.glb" id="1_gr13u"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_ahknh"]
+[ext_resource type="Texture2D" uid="uid://bteicstyrwpnh" path="res://models/Objects_Interior(Village)_Demo/counter_1_Cupboard.png" id="3_kw61q"]
+[ext_resource type="Texture2D" uid="uid://bp8xyc1qswa8o" path="res://models/Objects_Interior(Village)_Demo/counter_1_Marble.jpg" id="4_qhaxa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmgkh"]
+render_priority = 0
+shader = ExtResource("2_ahknh")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("3_kw61q")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wn0g3"]
+render_priority = 0
+shader = ExtResource("2_ahknh")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("4_qhaxa")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="counter_1" instance=ExtResource("1_gr13u")]
+
+[node name="Kitchen_001" parent="." index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_pmgkh")
+surface_material_override/1 = SubResource("ShaderMaterial_wn0g3")

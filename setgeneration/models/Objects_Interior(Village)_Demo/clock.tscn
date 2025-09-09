@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cov3wg1psq34e"]
+
+[ext_resource type="PackedScene" uid="uid://ciurxujv1atvb" path="res://models/Objects_Interior(Village)_Demo/clock.glb" id="1_p5ef3"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_xgqel"]
+[ext_resource type="Texture2D" uid="uid://b6mdsoh5vm60d" path="res://models/Objects_Interior(Village)_Demo/clock_Alarm_clock_01.png" id="3_rlva8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_22v4q"]
+render_priority = 0
+shader = ExtResource("2_xgqel")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("3_rlva8")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="clock" instance=ExtResource("1_p5ef3")]
+
+[node name="Alarm_clock_01" parent="." index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_22v4q")

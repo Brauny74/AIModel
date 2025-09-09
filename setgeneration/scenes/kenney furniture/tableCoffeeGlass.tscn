@@ -1,0 +1,118 @@
+[gd_scene load_steps=9 format=4 uid="uid://oboiat8127gb"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_5227t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2y656"]
+resource_name = "metal"
+albedo_color = Color(0.875925, 0.917687, 0.925891, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_56dgh"]
+resource_name = "glass"
+transparency = 4
+albedo_color = Color(0.853244, 0.919941, 0.89044, 0.5)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bkxj2"]
+_surfaces = [{
+"aabb": AABB(-0.460996, -3.60956e-16, -0.3, 0.660996, 0.23, 0.4),
+"format": 34896613377,
+"index_count": 408,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAABAAAAAAAFAAQABgAFAAAABAAFAAcABQAGAAcACAABAAQAAwABAAkACQABAAgACgAEAAcACgALAAQACwAKAAkADAAEAAsABAAMAAgACAAMAAYADQAGAAwADQAMAAsADQAHAAYABgAOAAgAAAAOAAYACQAKAA8ADwAKAAcADwAQAAkAEQAQAA8ACQAQABEADwASABEABwASAA8AEQASAAcABwATABEAEwACABEAAgATAAAAFAARAAIAEQAUAAkAAgAVABQAAwAVAAIAFQAWABQACQAUABYAAAATABcAFwAVAAMAFgAVABgAFQAXABgAGQAXABMABwAZABMAGQAYABcAFwAaAAAAAwAaABcAGAAbABYAFgAbABwAHAAbABgAGAAdABwAHgAdABgAHAAdAB4AGAAZAB4AHAAfABYAHgAfABwAFgAfAAkACQAfAAMAIAAfAB4AAwAfACAAGQAhAB4AIQAiAB4AIgAhAAMAAwAhACMAGQAjACEAIwAaAAMAGQAkACMAHgAlACAAJQAeACIAJQAiACQAAwAmACIAIAAmAAMAIgAnACQAJwAjACQAKAAnACIAIwAnACgAIgAmACgAKAAaACMAIAAlACkAKQAlACQAKQAqACAAKwAqACkAIAAqACsAKQAsACsAJAAsACkAKwAsACQAKwAtACAALQArACQAIAAtAC4ALwAtACQALgAtAC8AKAAmAC8ACAAmACAALwAmAAgALwAwACgAMAAvACQAKAAwADEAMQAwACQALwAyAC4ACAAyAC8AMQAyAAgAMwAuADIAMwAyADEALgA0ACAAIAA0AAgACAA0AAkACQA0AAsANQA0AC4ALgAzADUACwA0ADUANQA2AAsANQAzADcANwA2ADUACwA2ADcAMQA3ADMANwANAAsADQA3ADEAMQAkAA0ACAAOADEAMQAOACgADQAkADgAKAAOADgAOAAHAA0AOAA5ACgAOQA4ACQAGgAoADkAJAAZADkAGQA6ADkAOQA6ABoAGQAHADoAOwA4AA4AOAA7AAcAOwA6AAcAGgA6ADsADgAAADsAOwAAABoA"),
+"name": "metal",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("gfBYyGXmAACB8OlNZeYAAP//6U1l5gAAgfDpTZkZAACB8OlN//8AAIHwWMj//wAAfQ9YyP//AAD///////8AAH0P6U1l5gAAgfCmN2XmAACB8KY3//8AAH0Ppjf//wAAfQ/pTf//AAAAAP////8AAH0PWMhl5gAAgfAAAP//AACB8AAAZeYAAP//AABl5gAA//8AAP//AAD//1jIZeYAAP//pjdl5gAA///pTZkZAAD//6Y3mRkAAP//WMiZGQAA//8AAAAAAAD/////AAAAAIHwWMiZGQAA//8AAJkZAACB8AAAmRkAAIHwAAAAAAAAgfCmNwAAAACB8KY3mRkAAH0PpjeZGQAAgfDpTQAAAAB9D+lNAAAAAIHwWMgAAAAAAAD//wAAAAB9D6Y3AAAAAH0P6U2ZGQAAfQ9YyAAAAAB9D1jImRkAAH0PAAAAAAAAfQ8AAJkZAAAAAAAAmRkAAAAAAAAAAAAAAACmN5kZAAAAAKY3ZeYAAAAA6U2ZGQAAAABYyJkZAAAAAFjIZeYAAAAA6U1l5gAAAAAAAGXmAAB9D6Y3ZeYAAH0PAABl5gAAfQ8AAP//AAAAAAAA//8AAH0P//9l5gAAfQ///5kZAACB8P//mRkAAIHw//9l5gAA")
+}, {
+"aabb": AABB(-0.420996, 0.23, -0.26, 0.580996, 1e-05, 0.32),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAQAAAAIAAwACAAAAAgADAAAA"),
+"name": "glass",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("//8AAP//AAAAAAAA//8AAAAAAAAAAAAA//8AAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_d261b"]
+resource_name = "tableCoffeeGlass_Mesh tableCoffeeGlass"
+_surfaces = [{
+"aabb": AABB(-0.460996, -3.60956e-16, -0.3, 0.660996, 0.23, 0.4),
+"attribute_data": PackedByteArray("klPvN5JTNWt3SDVrd0jvN+P07zeSU6Ag4/SgIOP0NWv//+83//81a5JTiHTj9Ih04/TWi///iHT//9aLd0jWi3dIiHSSU9aLd0ilEpJTpRKSU86nd0jOp+P0c7qSU3O64/TOp+P0pRKSUwAA4/QAAP//zqf//6USGwuIdBsL1osAANaLAACIdBsLNWtsrDVrbKyIdGys1ouHt4h0h7fWi4e37zeHtzVrbKzvNxsLoCBsrKAgGwvvNwAANWsAAO83d0jOp5JTzqeSU3O6d0hzugAAc7oAAAAAGwvOp4e3c7obC6USbKzOp4e3AABsrKUSS9PWizDI1oswyIh0MMg1a1ZviHQwyO83Vm81a0vToCBWb9aLVm/vNztkoCA7ZNaLw5ugIMOb1ouokO83qJDWi7MsoCCokDVrqJCIdM437zfONzVrzjeIdM431ouzLNaLklMAAOP0AADj9KUSklOlEv//pRL//86n4/TOp3dIpRKSU86nd0jOp+P0c7qSU3O6h7egIIe31otsrNaLbKyIdGysNWtsrO83GwvvNxsLiHQAAKAgGws1awAA1osbC9aL4/QAAP//AAD//6US4/SlEuP0zqf//86n//9zuuP0c7owyIh0Vm+IdFZvNWs7ZIh0Vm/Wiztk1oswyDVrS9OIdEvT1oswyNaLO2Q1aztk7zdWb+83S9M1azDI7zdL0+83Vm+gIDDIoCDONzVrqJA1a6iQiHTON4h0syyIdM431ouzLNaLw5vWi6iQ1ovDm4h0syw1a7Ms7zfON+83zjegIKiQoCCokO83w5s1a8Ob7zd3SAAAklMAAJJTpRJ3SKUSh7fOp2yszqdsrKUSh7elEhsLAABsrAAAGwulEhsLzqdsrHO6GwtzugAApRIAAM6n//+gIP//1ovj9NaL4/SIdOP0NWvj9O83klPvN5JTiHR3SKAgklM1a3dI1ouSU9aL"),
+"format": 34896613399,
+"index_count": 408,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAAAAUABQAGAAQABwAEAAgACAAJAAcACgABAAcABwALAAoADAALAA0ADQAOAAwADwAQAAoACgARAA8AEgATABQAFAAVABIAFgAXABQAFAAYABYAGQATABoAGgAbABkAHAAYABkAGQAdABwAHgAfACAAIAAhAB4AHgAiACMAIwAkAB4AJQAkACYAJgAnACUAKAApACMAIwAqACgAKwAsACoAKgAtACsALQAiAC4ALgAvAC0AMAAxADIAMgAzADAANAA1ADYANgA3ADQAOAA2ADUANgA5ADcANQA6ADgAOQA7ADcAOgA7ADgAOgA3ADsAPAA9AD4APgA/ADwAPwA+AEAAPwBBADwAQgA/AEAAQwA8AEEAQABEAEIAQwBBAEUARQBCAEQARgBDAEUARgBFAEQARABHAEYASABJAEoASgBJAEsASgBMAEgASwBNAEoASwBOAE0ASgBPAEwAUABNAE4ATwBQAEwATgBRAFAAUABRAEwAUQBSAEwAUgBTAEwAVABVAFYAVgBXAFQAVgBYAFkAWQBaAFYAWwBXAFwAXABdAFsAXABaAF4AXgBfAFwAYABhAGIAYgBjAGAAYwBkAGAAZABlAGAAZQBmAGAAYwBnAGQAaABgAGYAaQBkAGcAaABmAGkAaABpAGcAagBoAGcAZwBrAGoAbABtAG4AbgBvAGwAcABxAHIAcgBzAHAAdAB1AHYAdwB1AHgAeAB5AHcAdgB6AHQAdAB7AHwAfAB9AHQAdgB+AH8AfwCAAHYAgQB6AIIAggCDAIEAggCAAIQAhACFAIIAhgCHAIgAiACJAIYAigCJAIsAiwCMAIoAjQCOAIgAiACPAI0AhgCQAJEAkQCSAIYAkgCTAJQAlACVAJIAlgCHAJUAlQCXAJYAmACZAJoAmgCbAJgAnACdAJ4AngCfAJwAoAChAJ4AngCiAKAAowCdAKQApAClAKMApgCiAKMAowCnAKYAqACpAKoAqgCrAKgAqwCsAKgArACtAKgArQCuAKgAqwCvAKwAsACoAK4AsQCsAK8AsACuALEAsACxAK8AsgCwAK8ArwCzALIA"),
+"material": SubResource("StandardMaterial3D_2y656"),
+"name": "metal",
+"primitive": 3,
+"uv_scale": Vector4(36.2989, 21.622, 0, 0),
+"vertex_count": 180,
+"vertex_data": PackedByteArray("gfBYyGXm//+B8OlNZeb/////6U1l5v////9YyGXm//99D1jIZeb//4Hw//9l5v//fQ///2Xm//99D+lNZeb//wAAWMhl5v//AADpTWXm//+B8KY3Zeb//30Ppjdl5v//fQ8AAGXm//8AAKY3Zeb//wAAAABl5v////8AAGXm/////6Y3Zeb//4HwAABl5v////+mN5kZ//+B8KY3mRn//4Hwpjdl5v////+mN2Xm//99D6Y3/////4Hwpjf/////fQ+mN2Xm//99D6Y3mRn//4HwpjcAAP//fQ+mNwAA//8AAKY3Zeb//wAApjeZGf//fQ+mN5kZAIB9DwAAmRkAgAAAAACZGQCAAACmN5kZAIB9D+lNmRkAgIHw6U2ZGQCAgfCmN5kZAICB8AAAmRkAgP//pjeZGQCA//8AAJkZAID//1jImRkAgP//6U2ZGQCAgfBYyJkZAIB9D///mRkAgIHw//+ZGQCAfQ9YyJkZAIAAAOlNmRkAgAAAWMiZGQCA//8AAGXm//+B8AAAZeb//4HwAAD///////8AAP////8AAP//////vwAA//8AAP+/fQ///2Xm/7//////////v30P//+ZGf+/gfD//2Xm/7//////AAD/v4Hw//+ZGf+///8AAAAA/7///wAAmRn/v///pjeZGf+////pTZkZ/7///6Y3Zeb/v///WMiZGf+////pTWXm/7//////AAD/v///AABl5v+///9YyGXm/7//////////v///AAD///+/AAD//////78AAAAA////vwAAWMhl5v+/AAAAAGXm/78AAP//AAD/vwAA6U1l5v+/AACmN2Xm/78AAFjImRn/vwAA6U2ZGf+/AACmN5kZ/78AAAAAmRn/vwAAAAAAAP+/gfBYyAAA//99D1jIAAD//30PWMiZGf//gfBYyJkZ//8AAFjImRn//wAAWMhl5v//fQ9YyGXm/////1jImRn//4HwWMhl5v////9YyGXm//99D1jI/////4HwWMj/////////////AID//wAA//8AgIHwAAD//wCAgfCmN///AICB8OlN//8AgIHwWMj//wCAfQ9YyP//AIB9D6Y3//8AgAAA/////wCAfQ/pTf//AIAAAAAA//8AgH0PAAD//wCAfQ8AAAAA//8AAAAAAAD//wAAAACZGf//fQ8AAJkZ//99DwAAZeb//wAAAABl5v//AAAAAP////99DwAA/////30PpjeZGf+/fQ+mN2Xm/799D+lNZeb/v30Ppjf///+/fQ8AAGXm/799DwAA////v30P6U2ZGf+/fQ+mNwAA/799DwAAAAD/v30PAACZGf+/fQ/pTf///799D1jI////v30PWMhl5v+/fQ/pTQAA/799D1jImRn/v30PWMgAAP+/fQ///2Xm/799D///mRn/v4Hw6U2ZGf+/gfDpTWXm/7+B8KY3Zeb/v4HwpjeZGf+/gfCmNwAA/7+B8AAAmRn/v4HwAAAAAP+/gfAAAP///7+B8AAAZeb/v4Hwpjf///+/gfDpTQAA/7+B8FjIAAD/v4HwWMiZGf+/gfD//5kZ/7+B8P//Zeb/v4HwWMhl5v+/gfDpTf///7+B8FjI////v///AAAAAP//gfAAAAAA//+B8AAAmRn/////AACZGf/////pTWXm/7+B8OlNZeb/v4Hw6U2ZGf+////pTZkZ/799D+lNAAD/v4Hw6U0AAP+/fQ/pTZkZ/799D+lNZeb/v4Hw6U3///+/fQ/pTf///78AAOlNmRn/vwAA6U1l5v+/AAD//wAA//8AAAAAAAD//30PAAAAAP//fQ+mNwAA//99D+lNAAD//30PWMgAAP//gfBYyAAA//+B8KY3AAD///////8AAP//gfDpTQAA/////wAAAAD//4HwAAAAAP///3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3//P/9//z//f/8//3//P////3/+//9/////f////3/+//9/////f/7//3/+//9//38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9/////f////3////9/////f/7//3/+//9/////f////3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//f/8//3////9/////f////3////9/////f////3////9/////f////3////9/////f////3//P/9//z//f/8//3//P/9//z//f/8//3//P/9//z//fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8/////f////3////9/////f////3////9/////f////3////9/////f////3////9//3////9/////f////3////9//v//f////3////9/////f////3////9/////f///")
+}, {
+"aabb": AABB(-0.420996, 0.23, -0.26, 0.580996, 1e-05, 0.32),
+"attribute_data": PackedByteArray("pLCXrgAAl64AAAAApLAAAAAAl66ksJeuAAAAAKSwAAA="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABwAGAAUA"),
+"material": SubResource("StandardMaterial3D_56dgh"),
+"name": "glass",
+"primitive": 3,
+"uv_scale": Vector4(33.1493, 18.4724, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///78AAAAA////vwAAAAAAAP+///8AAAAA/78AAAAA////P///AAD///8/AAAAAAAA/z///wAAAAD/P////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_bkxj2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5227t"]
+render_priority = 0
+shader = ExtResource("1_5227t")
+shader_parameter/albedo = Color(0.875925, 0.917687, 0.925891, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mmtdt"]
+render_priority = 0
+shader = ExtResource("1_5227t")
+shader_parameter/albedo = Color(0.853244, 0.919941, 0.89044, 0.5)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eu4og"]
+size = Vector3(0.7, 0.23001, 0.4)
+
+[node name="tableCoffeeGlass" type="Node3D"]
+
+[node name="tableCoffeeGlass(Clone)" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_d261b")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_5227t")
+surface_material_override/1 = SubResource("ShaderMaterial_mmtdt")
+
+[node name="@StaticBody3D@48822" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@48823" type="CollisionShape3D" parent="@StaticBody3D@48822"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.119502, 0.1, -0.1)
+shape = SubResource("BoxShape3D_eu4og")

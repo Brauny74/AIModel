@@ -1,0 +1,30 @@
+{
+    "name": "WoodSiding008",
+    "id": "WoodSiding008",
+    "scraper": "AmbientCgScraper",
+    "fetchUrl": "https://ambientcg.com/view?id=WoodSiding008",
+    "thumbnail": "thumb.png",
+    "variants": [
+        "1K-JPG",
+        "2K-JPG",
+        "4K-JPG",
+        "8K-JPG",
+        "1K-PNG",
+        "2K-PNG",
+        "4K-PNG",
+        "8K-PNG"
+    ],
+    "custom": {
+        "variants_urls": [
+            "https://ambientcg.com/get?file=WoodSiding008_1K-JPG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_2K-JPG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_4K-JPG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_8K-JPG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_1K-PNG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_2K-PNG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_4K-PNG.zip",
+            "https://ambientcg.com/get?file=WoodSiding008_8K-PNG.zip"
+        ],
+        "thumbnail_url": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-PNG/WoodSiding008.png"
+    }
+}

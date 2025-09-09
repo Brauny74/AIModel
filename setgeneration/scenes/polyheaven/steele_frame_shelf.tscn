@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwxtopghp8u1q"]
+
+[ext_resource type="PackedScene" uid="uid://d0xsesqjkymr5" path="res://models/polyheaven/steel_frame_shelves_01_1k.tscn" id="1_h3yxn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fx5ue"]
+size = Vector3(2, 3.75, 1)
+
+[node name="steele_frame_shelf" type="Node3D"]
+
+[node name="steel_frame_shelves_01_1k" parent="." instance=ExtResource("1_h3yxn")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="steel_frame_shelves_01_1k"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="steel_frame_shelves_01_1k/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.875, 0)
+shape = SubResource("BoxShape3D_fx5ue")

@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=4 uid="uid://df7fisb1jp625"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_aomge"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pv752"]
+resource_name = "metalMedium"
+albedo_color = Color(0.641088, 0.71296, 0.71296, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_x6nji"]
+_surfaces = [{
+"aabb": AABB(-0.132264, 0, -0.08, 0.264528, 0.102734, 0.08),
+"format": 34896613377,
+"index_count": 132,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAwAAAAQAAgAFAAAAAAAFAAYABgAEAAAABwADAAQABAAIAAcACQADAAcAAwAJAAIACgAIAAQABAAGAAoACwAHAAgABwALAAkACAAKAAsADAALAAoADQALAAwACwANAAkADAAOAA0ADQAOAA8ADgAMABAACgAQAAwAEAAPAA4AEAAKABEAEQAPABAADwARAA0ACQANABEABgARAAoAEQAGAAkABgASAAkACQASAAIABgATABIABQATAAYAFAACABIAFQAFAAIAAgAUABUAEwAFABUAEgAWABQAFgASABMAFQAUABYAEwAXABYAFgAXABUAFQAXABMA"),
+"name": "metalMedium",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("haEAAP8/AACFoQAA/78AALmXYCVKrQAA/38AAP//AAD/fwAAAAAAALmXYCW0UgAA/3/BStNKAAB5XgAA/78AAHleAAD/PwAA/3/BSiu1AABFaGAltFIAAEVoYCVKrQAAAACe2kqtAAAScsFKlZoAAMwJ//+VmgAAzAn//2llAAAAAJ7atFIAABJywUppZQAA7I3BSpWaAADsjcFKaWUAAP//ntpKrQAA//+e2rRSAAAy9v//lZoAADL2//9pZQAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_it7tl"]
+resource_name = "televisionAntenna_Mesh televisionAntenna"
+_surfaces = [{
+"aabb": AABB(-0.132264, 0, -0.08, 0.264528, 0.102734, 0.08),
+"attribute_data": PackedByteArray("8Lb+qk+S/qqql56ZlbGemSpriIcWYW2WAAA1ThMKUD9pTtF8aU4AAFRoAABUaNF8MXhGdB1uK4MHDfM6GhcPLASd0XwEnQAAO6wAADus0Xz//zVO6J5tltSUiIfr9VA/lbGemaqXnpkEnT2IO6w9iPfy8zrhkSuDzYdGdOToDyyVsQAAlbHRfKqX0XyqlwAA+mI9iFRonplpTp6Zw1M9iPpiAAD6YtF8w1PRfMNTAABKdaJ1/39imF9bYpi5YAKHE2aidUWfAoefpGKY/39imLSKonXrmaJ165nZmp+kmr3/f5q9WYU6rLSK2ZpUaJ6Zr23+qg5J/qppTp6ZpXo6rP9/mr1fW5q9E2bZmkp12Zr/f5NLt5/GXrefLoX/f2KYR2DGXkdgLoX/f++B0nL0edJyAGr/fwZiLI30eSyNAGo="),
+"format": 34896613399,
+"index_count": 132,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAZABoAGgAbABgAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwALwAwACwAMQAyADMAMwA0ADEANAA1ADEANgA3ADgAOAA5ADYAOQA6ADYAOwA8AD0APQA+ADsAPwBAAEEAQQBCAD8AQgBDAD8ARABFAEYARgBHAEQARwBIAEQARwBJAEgASgBLAEwATABNAEoATQBOAEoATQBPAE4A"),
+"material": SubResource("StandardMaterial3D_pv752"),
+"name": "metalMedium",
+"primitive": 3,
+"uv_scale": Vector4(11.0068, 10.497, 0, 0),
+"vertex_count": 80,
+"vertex_data": PackedByteArray("haEAAP8/fMOFoQAA/798w7mXYCVKrXzDuZdgJbRSfMPsjcFKaWXF+LmXYCW0UsX4//+e2rRSxfgy9v//aWXF+EVoYCW0UgvJAACe2rRSC8kAAJ7aSq0LyUVoYCVKrQvJEnLBSpWaw4xFaGAlSq3DjAAAntpKrcOMzAn//5Waw4wScsFKlZoLycwJ//+VmgvJzAn//2llC8kScsFKaWULyQAAntq0UsX4RWhgJbRSxfgScsFKaWXF+MwJ//9pZcX4//+e2rRSfMP//57aSq18wzL2//+VmnzDMvb//2llfMP//57aSq3DjLmXYCVKrcOM7I3BSpWaw4wy9v//lZrDjP//ntq0UgvJuZdgJbRSC8m5l2AlSq0Lyf//ntpKrQvJzAn//5WafMMAAJ7aSq18wwAAntq0UnzDzAn//2llfMMy9v//lZoLyeyNwUqVmgvJ7I3BSmllC8ky9v//aWULyf9/wUortQqg/38AAP//CqB5XgAA/78KoEVoYCVKrQqgEnLBSpWaCqC5l2AlSq0KoIWhAAD/vwqg/38AAP//CqD/f8FKK7UKoOyNwUqVmgqg/3/BStNKnev/fwAAAACd64WhAAD/P53ruZdgJbRSnevsjcFKaWWd60VoYCVKrXzDeV4AAP+/fMN5XgAA/z98w0VoYCW0UnzDRWhgJbRSnet5XgAA/z+d6/9/AAAAAJ3r/3/BStNKnesScsFKaWWd6/9/AAAAAP//eV4AAP8///95XgAA/7////9/AAD/////haEAAP8///+FoQAA/7////9/wUortf+/EnLBSpWa/78ScsFKaWX/v/9/wUrTSv+/7I3BSpWa/7/sjcFKaWX/v5WwSxiVsEsYlbBLGJWwSxhMgSrwTIEq8EyBKvBMgSrwCz4F3ws+Bd8LPgXfCz4F30fO10dHztdHR87XR0fO10fzwfkg88H5IPPB+SDzwfkg1I9NAdSPTQHUj00B1I9NAZWwSxiVsEsYlbBLGJWwSxjWx7ex1se3sdbHt7HWx7exBV/zQQVf80EFX/NBBV/zQUqYaM9KmGjPSphoz0qYaM/5oAu++aALvvmgC775oAu+tLtKtLS7SrS0u0q0tLtKtLS7SrSzy7Q7s8u0O7PLtDuzy7Q7s8u0O8WjjwfFo48HxaOPB8WjjwfFo48HSphoz0qYaM9KmGjPSphoz46HONyOhzjcjoc43I6HONyOhzjc/3//P/9//z//f/8//3//P/9//z//f/8/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_x6nji")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aomge"]
+render_priority = 0
+shader = ExtResource("1_aomge")
+shader_parameter/albedo = Color(0.641088, 0.71296, 0.71296, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcggj"]
+size = Vector3(0.264528, 0.102734, 0.08)
+
+[node name="televisionAntenna" type="Node3D"]
+
+[node name="televisionAntenna(Clone)" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_it7tl")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_aomge")
+
+[node name="@StaticBody3D@48836" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@48837" type="CollisionShape3D" parent="@StaticBody3D@48836"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032264, 0.0513671, -0.04)
+shape = SubResource("BoxShape3D_rcggj")

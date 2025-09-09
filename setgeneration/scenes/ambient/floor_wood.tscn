@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3 uid="uid://lb1vho7uqv3h"]
+
+[ext_resource type="Texture2D" uid="uid://bnyrs3od0p8w4" path="res://models/ambient/floor_wood_WoodFloor064_1K-JPG_Color.jpg" id="1_xtq13"]
+[ext_resource type="Texture2D" uid="uid://5avi7pvf3qwy" path="res://models/ambient/floor_wood_WoodFloor064_1K-JPG_Roughness.png" id="2_jl1bv"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="3_lahuy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6gonp"]
+resource_name = "ambientCG/WoodFloor064/1K-JPG"
+cull_mode = 2
+albedo_texture = ExtResource("1_xtq13")
+metallic_texture = ExtResource("2_jl1bv")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_jl1bv")
+roughness_texture_channel = 1
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_fvrih"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"name": "ambientCG/WoodFloor064/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ucygw"]
+resource_name = "floor_wood_Plane"
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 1, 0),
+"material": SubResource("StandardMaterial3D_6gonp"),
+"name": "ambientCG/WoodFloor064/1K-JPG",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_fvrih")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xtq13"]
+render_priority = 0
+shader = ExtResource("3_lahuy")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 1, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_xtq13")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_metallic = ExtResource("2_jl1bv")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("2_jl1bv")
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jl1bv"]
+size = Vector3(2, 1e-05, 2)
+
+[node name="floor_wood" type="Node3D"]
+
+[node name="Plane" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_ucygw")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_xtq13")
+
+[node name="@StaticBody3D@29832" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@29833" type="CollisionShape3D" parent="@StaticBody3D@29832"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5e-06, 0)
+shape = SubResource("BoxShape3D_jl1bv")

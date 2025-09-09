@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnmmgdbo6p1or"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_ji6l1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_r4kvl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gl8kw"]
+render_priority = 0
+shader = ExtResource("1_ji6l1")
+shader_parameter/albedo = Color(0.462291, 0.462291, 0.462291, 1)
+shader_parameter/mask_color = Color(0, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="ceiling" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0)
+layers = 3
+mesh = SubResource("PlaneMesh_r4kvl")
+surface_material_override/0 = SubResource("ShaderMaterial_gl8kw")

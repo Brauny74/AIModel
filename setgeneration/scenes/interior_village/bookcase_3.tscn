@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=4 uid="uid://bnn7j23dekp8r"]
+
+[ext_resource type="Texture2D" uid="uid://b24elq0g5irr4" path="res://models/Objects_Interior(Village)_Demo/bookcase_3_Bookcase.png" id="1_u6qls"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_0vdue"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0gprv"]
+resource_name = "Bookcase.001"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_u6qls")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5cba2"]
+_surfaces = [{
+"aabb": AABB(-0.856541, -0.466035, -0.206417, 1.71308, 0.926286, 0.412835),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAwAAAAQABAAAAAIAAwAEAAUABAACAAYABQAEAAYAAwAFAAcAAwAHAAEABQAGAAcAAgAIAAYABwAJAAEAAQAKAAIAAgAKAAgAAQAJAAoABgAIAAsABgALAAcACwAIAAoABwALAAkACwAKAAkA"),
+"name": "Bookcase.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("rAIAAJj9AACsAmzqZgIAAKwCbOqY/QAArAIAAGYCAABS/QAAmP0AAFL9AABmAgAAUv1s6pj9AABS/WzqZgIAAP///////wAAAAD//wAAAAAAAP////8AAP////8AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_u43ip"]
+resource_name = "bookcase_3_Bookcase_001"
+_surfaces = [{
+"aabb": AABB(-0.856541, -0.466035, -0.206417, 1.71308, 0.926286, 0.412835),
+"attribute_data": PackedByteArray("xX444nKzkIzFfpCMcrM44mG0U/2kY1iBpGNT/WG0WIGIUVN9+SqgPohRoD75KlN9hFlYgccIU/3HCFiBhFlT/TnfmYCquJP8Od+T/Kq4mYC9CFiBUAGl/r0IU/1QAQaAYN6l/hS3BoBg3gaAFLel/rIIQtdfAdKlsghJpl8BudfTCCGf+ABQ1NMIz9P4AKCexwhT/VkBBoDHCFiBWQGl/g=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"material": SubResource("StandardMaterial3D_0gprv"),
+"name": "Bookcase.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("rAIAAJj9AACsAmzqZgIAAKwCbOqY/QAArAIAAGYCAACsAgAAZgIAAFL9bOpmAgAArAJs6mYCAABS/QAAZgIAAFL9AABmAv+/Uv1s6pj9/79S/WzqZgL/v1L9AACY/f+/Uv0AAJj9/7+sAmzqmP3/v1L9bOqY/f+/rAIAAJj9/7+sAgAAZgKqKlL9AACY/aoqUv0AAGYCqiqsAgAAmP2qKlL9bOpmAm0BAAD//wAAbQGsAmzqZgJtAf////8AAG0B/////wAAVNUAAP////9U1QAA//8AAFTV////////VNVS/WzqmP3R2v////8AANHaUv1s6mYC0dr////////R2qwCbOpmAsAvAAD/////wC+sAmzqmP3ALwAA//8AAMAvrAJs6pj9BcD///////8FwFL9bOqY/QXAAAD/////BcD/P/9//z//f/8//3//P/9//z//v/8//7//P/+//z//v/9/AAD/fwAA/38AAP9/AAD/f/9//3//f/9//3//f/9/VFVUVVRVVFVUVVRVVFVUVTc/x8A3P8fANz/HwDc/x8BU1aoqVNWqKlTVqipU1aoqdaQ6UnWkOlJ1pDpSdaQ6UqROUaekTlGnpE5Rp6ROUaf6fPp8+nz6fPp8+nz6fPp8")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_5cba2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u6qls"]
+render_priority = 0
+shader = ExtResource("2_0vdue")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("1_u6qls")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0vdue"]
+size = Vector3(1.71308, 0.926286, 0.412835)
+
+[node name="bookcase_3" type="Node3D"]
+
+[node name="Bookcase" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_u43ip")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_u6qls")
+
+[node name="@StaticBody3D@28702" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@28703" type="CollisionShape3D" parent="@StaticBody3D@28702"]
+shape = SubResource("BoxShape3D_0vdue")

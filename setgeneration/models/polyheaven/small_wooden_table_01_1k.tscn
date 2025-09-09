@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bm63uptpbqrvx"]
+
+[ext_resource type="PackedScene" uid="uid://cvy8d31ktmy23" path="res://models/polyheaven/small_wooden_table_01_1k.gltf" id="1_wg3l7"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_8ks2x"]
+[ext_resource type="Texture2D" uid="uid://dphx2m5kamut5" path="res://models/polyheaven/textures/small_wooden_table_01_diff_1k.jpg" id="3_viivh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yl51s"]
+render_priority = 0
+shader = ExtResource("2_8ks2x")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/texture_albedo = ExtResource("3_viivh")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[node name="small_wooden_table_01_1k" instance=ExtResource("1_wg3l7")]
+
+[node name="small_wooden_table_01" parent="." index="0"]
+layers = 3
+surface_material_override/0 = SubResource("ShaderMaterial_yl51s")

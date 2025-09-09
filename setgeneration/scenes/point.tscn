@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3cf7x6gkvon"]
+
+[ext_resource type="Script" uid="uid://mwlein53yupr" path="res://scenes/point.gd" id="1_r0uly"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p0w5i"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kobp4"]
+material = SubResource("StandardMaterial3D_p0w5i")
+top_radius = 0.1
+bottom_radius = 0.2
+height = 0.5
+
+[node name="point1" type="Node3D"]
+script = ExtResource("1_r0uly")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_kobp4")

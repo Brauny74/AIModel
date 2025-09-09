@@ -1,0 +1,223 @@
+[gd_scene load_steps=15 format=4 uid="uid://ck3um4o7hk57j"]
+
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="1_at8hj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qsvcp"]
+resource_name = "wood"
+albedo_color = Color(0.952921, 0.798667, 0.660025, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_84krv"]
+_surfaces = [{
+"aabb": AABB(0, 0, -0.21, 0.43, 0.195, 0.21),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAwABAAAAAgABAAMAAAAEAAMAAwAEAAUABQAEAAAAAgAGAAAAAAAGAAUABgACAAcABwAFAAYAAwAIAAIABQAIAAMAAgAIAAkACQAHAAIACAAFAAoACAAKAAkABwALAAUACwAKAAUADAALAAcACgALAAwABwANAAwADAAOAAoABwAJAA8ADwANAAcADwAJAAoADAANAA8ACgAOAA8ADwAOAAwA"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("//8AAAAAAAAAAAAAAAAAAAAAAAD//wAAAAD//wAAAAD/////AAAAAP///////wAA//8AAP//AAAD8D0j//8AAAAA/////wAA+w89I///AAD7D8Hc//8AAAPwwdz//wAAA/DB3GEYAAAD8D0jYRgAAPsPwdxhGAAA+w89I2EYAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nuuvn"]
+resource_name = "kitchenCabinetUpperLow_Mesh kitchenCabinetUpperLow"
+_surfaces = [{
+"aabb": AABB(0, 0, -0.21, 0.43, 0.195, 0.21),
+"attribute_data": PackedByteArray("AAAAAP9/AAD/f5yRAACckf//nJH/f5yR/38AAP//AAB8QWYK/39mCv9/nJF8QZyR/39mCv9/nJEAAJyRAABmCoK+nJH/f5yR/39mCoK+Zgr//5yR/3+ckQH4/37//2YK/Yf/fgH4Ax3/f2YK/YcDHQH4nJH9h5yR/YfeDQH43g39B94NAXjeDQF4nJH9B5yRAfgDHQH4/379h/9+/YcDHXBHAx3/fwMd/3//fnBH/36OuP9+/3//fv9/Ax2OuAMd"),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAWABUAFgAZABcAFQAaABgAGQAbABcAGgAbABgAGgAXABsAHAAdAB4AHgAfABwAIAAhACIAIgAjACAAJAAlACYAJgAnACQAKAApACoAKgArACgALAAtAC4ALgAvACwA"),
+"material": SubResource("StandardMaterial3D_qsvcp"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(33.8583, 14.5354, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("//8AAAAA//8AAAAAAAD//wAAAAD///////8AAP//////////////vwAA//////+/AAD//wAA/7//////AAD/vwAA//8AAP+/AAD//////78AAAAA////vwAAAAAAAP+/AAD//wAA//8AAAAAAAD/////AAAAAP///////wAA/////wAAAAD/v///AAD///+//////////7//////AAD/v///AAD//wCAAAAAAP//AIAD8D0j//8AgP///////wCA+w89I///AIAD8MHc//8AgAAA/////wCA+w/B3P//AIAD8D0j////v/sPPSP///+/+w89I2EY/78D8D0jYRj/vwPwwdxhGP//+w/B3GEY///7D8Hc/////wPwwdz/////A/DB3GEYAIAD8D0jYRgAgPsPPSNhGACA+w/B3GEYAIAD8MHcYRj/vwPwwdz///+/A/A9I////78D8D0jYRj/v/sPPSNhGP+/+w89I////7/7D8Hc////v/sPwdxhGP+//3//P/9//z//f/8//3//P////3////9/////f////3//f////3////9/////f////3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3////9/////f////3///////3////9/////f////3//f/8//3//P/9//z//f/8//3////9/////f////3////9/////f////3////9/////fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_84krv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_at8hj"]
+render_priority = 0
+shader = ExtResource("1_at8hj")
+shader_parameter/albedo = Color(0.952921, 0.798667, 0.660025, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xeeh0"]
+resource_name = "woodDark"
+albedo_color = Color(0.842287, 0.70556, 0.582971, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0vbyf"]
+resource_name = "metal"
+albedo_color = Color(0.875925, 0.917687, 0.925891, 1)
+emission_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_lcn05"]
+_surfaces = [{
+"aabb": AABB(0, -0.141312, -0.01, 0.376312, 0.141312, 0.02),
+"format": 34896613377,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAwABAAAAAwAEAAIAAAAFAAMAAgAEAAYABgAFAAAAAgAHAAAAAAAHAAYABgAHAAIACAAJAAoACgALAAgADAAKAAkACgANAAsACQAOAAwADQAPAAsADgAPAAwADgALAA8A"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAD//wAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAP//AAD//wAA//8AAAAA/////wAA////////AAD/////AAAAACjy2ST//wAA1g3ZJP//AAA1mxVJ//8AACjyJdv//wAAyWQVSf//AAA1m1Bt//8AANYNJdv//wAAyWRQbf//AAA=")
+}, {
+"aabb": AABB(0, -0.141312, 0.01, 0.376312, 0.141312, 1e-05),
+"format": 34896613377,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAACAAEAAgAFAAMAAQAGAAQABQAHAAMABgAHAAQABgADAAcA"),
+"name": "woodDark",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAAAAAAAAAAAAAAAAACjy2SQAAAAA/////wAAAADWDdkkAAAAACjyJdsAAAAAAAD//wAAAADWDSXbAAAAAA==")
+}, {
+"aabb": AABB(0.148156, -0.10097, 0.01, 0.08, 0.02, 0.01),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAwACAAQAAQAAAAUABQAAAAMABQAGAAEABAAGAAUAAwAHAAUABQAHAAQABAAHAAMA"),
+"name": "metal",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD/////AAAAAP//AAAAAP////8AAAAA////////AAD//wAAAAAAAAAAAAD//wAAAAAAAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_g2job"]
+resource_name = "kitchenCabinetUpperLow_Mesh door"
+_surfaces = [{
+"aabb": AABB(0, -0.141312, -0.01, 0.376312, 0.141312, 0.02),
+"attribute_data": PackedByteArray("/39/k/9///8AAP//AAB/k2aD//+YfP//mHx/k2aDf5P//y2b/38tm/9/0ov//9KLmHx/k2aDf5Nmg///mHz//wAA0ov/f9KL/38tmwAALZsT+WDw6oZg8JrNBeET+R6jZLIF4ZrNqtHqhh6jZLKq0Q=="),
+"format": 34896613399,
+"index_count": 54,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAAFAAVABYAFgAXABQAGAAWABUAFgAZABcAFQAaABgAGQAbABcAGgAbABgAGgAXABsA"),
+"material": SubResource("StandardMaterial3D_qsvcp"),
+"name": "wood",
+"primitive": 3,
+"uv_scale": Vector4(29.6308, 13.1269, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("AAD//wAA//8AAAAAAAD/////AAAAAP///////wAA/////wAAAAD/v///AAD///+//////////7//////AAD/v/////////+/AAD//////78AAP//AAD/v/////8AAP+/AAD//wAA/78AAP//////vwAAAAD///+/AAAAAAAA/7///wAAAAD//wAAAAAAAP//AAAAAP///////wAA/////yjy2ST//wCA1g3ZJP//AIA1mxVJ//8AgCjyJdv//wCAyWQVSf//AIA1m1Bt//8AgNYNJdv//wCAyWRQbf//AID/f////3////9/////f////38AAP9/AAD/fwAA/38AAP///3////9/////f////3//f////3////9/////f////3//P/9//z//f/8//3//P/9/////f////3////9/////f////3////9/////f///")
+}, {
+"aabb": AABB(0, -0.141312, 0.01, 0.376312, 0.141312, 1e-05),
+"attribute_data": PackedByteArray("//////9///8T+WDw//9/k+qGYPAT+R6j/39/k+qGHqM="),
+"format": 34896613399,
+"index_count": 24,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAACAAEAAgAFAAMAAQAGAAQABQAHAAMABgAHAAQABgADAAcA"),
+"material": SubResource("StandardMaterial3D_xeeh0"),
+"name": "woodDark",
+"primitive": 3,
+"uv_scale": Vector4(29.6308, 13.1269, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAAAAAIAAAAAAAAAAgCjy2SQAAACA/////wAAAIDWDdkkAAAAgCjyJdsAAACAAAD//wAAAIDWDSXbAAAAgP9/////f////3////9/////f////3////9/////f///")
+}, {
+"aabb": AABB(0.148156, -0.10097, 0.01, 0.08, 0.02, 0.01),
+"attribute_data": PackedByteArray("HdP7rR3T2qP//9qj///7rWN6///HdP//x3S962N6vev//73r/////x3T//8d073rm4W96zeLves3i///m4X//wAA2qPhLNqj4Sz7rQAA+60="),
+"format": 34896613399,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABgAHAAQACAAJAAoACgALAAgADAANAA4ADgAPAAwAEAARABIAEgATABAA"),
+"material": SubResource("StandardMaterial3D_0vbyf"),
+"name": "metal",
+"primitive": 3,
+"uv_scale": Vector4(17.965, 9.95037, 0, 0),
+"vertex_count": 20,
+"vertex_data": PackedByteArray("AAD//////78AAP//AAD/v/////8AAP+//////////7///wAAAAD/v///AAD///+//////////7//////AAD/v////////wCA//8AAP//AIAAAAAA//8AgAAA/////wCAAAD//wAA/78AAP//////vwAAAAD///+/AAAAAAAA/7///wAAAAD//wAAAAAAAP//AAAAAP///////wAA/////////3////9/////f////3//fwAA/38AAP9/AAD/fwAA/3////9/////f////3////9/////f////3////9/////f/8//3//P/9//z//f/8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_lcn05")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ia4oc"]
+render_priority = 0
+shader = ExtResource("1_at8hj")
+shader_parameter/albedo = Color(0.952921, 0.798667, 0.660025, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8w77w"]
+render_priority = 0
+shader = ExtResource("1_at8hj")
+shader_parameter/albedo = Color(0.842287, 0.70556, 0.582971, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g5xm2"]
+render_priority = 0
+shader = ExtResource("1_at8hj")
+shader_parameter/albedo = Color(0.875925, 0.917687, 0.925891, 1)
+shader_parameter/mask_color = Color(1, 0, 0, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ut3ka"]
+size = Vector3(0.43, 0.195, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mjiou"]
+size = Vector3(0.376312, 0.141312, 0.03)
+
+[node name="kitchenCabinetUpperLow" type="Node3D"]
+
+[node name="kitchenCabinetUpperLow(Clone)" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_nuuvn")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_at8hj")
+
+[node name="door" type="MeshInstance3D" parent="kitchenCabinetUpperLow(Clone)"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0268442, 0.168156, -0.01)
+layers = 3
+mesh = SubResource("ArrayMesh_g2job")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_ia4oc")
+surface_material_override/1 = SubResource("ShaderMaterial_8w77w")
+surface_material_override/2 = SubResource("ShaderMaterial_g5xm2")
+
+[node name="@StaticBody3D@48686" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@48687" type="CollisionShape3D" parent="@StaticBody3D@48686"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.0975, -0.105)
+shape = SubResource("BoxShape3D_ut3ka")
+
+[node name="@CollisionShape3D@48688" type="CollisionShape3D" parent="@StaticBody3D@48686"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.238812, -0.005)
+shape = SubResource("BoxShape3D_mjiou")

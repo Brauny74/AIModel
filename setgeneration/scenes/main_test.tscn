@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://b76qg77dd7f0t"]
+
+[ext_resource type="PackedScene" uid="uid://bebpoyqo8g758" path="res://scenes/test_room.tscn" id="1_pmgw1"]
+
+[node name="main_test" type="Node3D"]
+
+[node name="Room" type="CanvasLayer" parent="."]
+
+[node name="TestRoom" parent="Room" instance=ExtResource("1_pmgw1")]
+
+[node name="Camera2Layer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Camera2Layer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = 31.0
+offset_right = -598.0
+offset_bottom = -304.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Camera2Layer/SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(529, 313)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="Camera2Layer/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, -0.6, 3.5, 2.6)

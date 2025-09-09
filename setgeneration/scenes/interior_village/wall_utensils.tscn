@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=4 uid="uid://cppm4ongcvwaa"]
+
+[ext_resource type="Texture2D" uid="uid://b2rhnpcaetj0q" path="res://models/Objects_Interior(Village)_Demo/wall_utensils_Gadgets.png" id="1_6m60k"]
+[ext_resource type="Shader" uid="uid://b7i7tr5d6m3rk" path="res://shaders/two_cameras_shader.gdshader" id="2_6tm6a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vluxd"]
+resource_name = "Gadgets.001"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_6m60k")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6p0f8"]
+_surfaces = [{
+"aabb": AABB(-0.518895, -0.614941, -0.0249903, 1.03779, 0.638591, 0.0860675),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYACAAJAAoACAAKAAkACAAJAAsACAALAAkADAAKAAgADAAIAAoADAANAAoADAAKAA0A"),
+"lods": [0.311139, PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA")],
+"name": "Gadgets.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 14,
+"vertex_data": PackedByteArray("AAAI7amUAAAAAP//AAAAAAAA//+plAAAAAAI7QAAAAD/////AAAAAP//CO2plAAA/////6mUAAD//wjtAAAAADsB0Gb1NQAAw/548FRKAADD/tBm9TUAADsBePBUSgAAOwEAAP//AADD/gAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_s7pp1"]
+resource_name = "wall_utensils_Gadgets_001"
+_surfaces = [{
+"aabb": AABB(-0.518895, -0.614941, -0.0249903, 1.03779, 0.638591, 0.0860675),
+"attribute_data": PackedByteArray("l3yXEWeDaQeXfGkHZ4OXEU85lxGvxmkHTzlpB6/GlxFng5cRl3xpB2eDaQeXfJcRr8aXEU85aQevxmkHTzmXEU85HwevxuERr8YfB0854RGvxh8HTznhEU85HwevxuERkAC6m27/fBVu/7qbkAB8FZAA//9u/7qbbv///5AAupuQALqbbv98FZAAfBVu/7qbkAD//27/upuQALqbbv///w=="),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAJAAlACYAJAAnACUA"),
+"lods": [0.311139, PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA")],
+"material": SubResource("StandardMaterial3D_vluxd"),
+"name": "Gadgets.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAAI7amUAAAAAP//AAAAAAAA//+plAAAAAAI7QAAAAAAAAjtAAAAAP////8AAAAAAAD//wAAAAD//wjtAAAAAP//CO0AAP+//////6mU/7//////AAD/v///CO2plP+///8I7amUAIAAAP//qZQAgP////+plACAAAAI7amUAIAAAAjtAAD/P///CO2plP8///8I7QAA/z8AAAjtqZT/P/////8AAP+/AAD//6mU/78AAP//AAD/v/////+plP+/OwHQZvU1z4DD/njwVErPgMP+0Gb1Nc+AOwF48FRKz4A7AQAA//+LisP+0Gb1NYuKw/4AAP//i4o7AdBm9TWLijsB0Gb1Nc8Aw/548FRKzwA7AXjwVErPAMP+0Gb1Nc8AOwEAAP//jArD/tBm9TWMCjsB0Gb1NYwKw/4AAP//jAr/P/9//z//f/8//3//P/9/////f////3////9/////f/9/AAD/fwAA/38AAP9/AAD/f////3////9/////f///AAD/fwAA/38AAP9/AAD/f////3////9/////f////38AAP9/AAD/fwAA/38AAP9/////f////3////9/////f////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_6p0f8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6m60k"]
+render_priority = 0
+shader = ExtResource("2_6tm6a")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/mask_color = Color(0, 0, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_6m60k")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6tm6a"]
+size = Vector3(1.03779, 0.638591, 0.0860675)
+
+[node name="wall_utensils" type="Node3D"]
+
+[node name="Gadgets" type="MeshInstance3D" parent="."]
+layers = 3
+mesh = SubResource("ArrayMesh_s7pp1")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("ShaderMaterial_6m60k")
+
+[node name="@StaticBody3D@28792" type="StaticBody3D" parent="."]
+
+[node name="@CollisionShape3D@28793" type="CollisionShape3D" parent="@StaticBody3D@28792"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("BoxShape3D_6tm6a")

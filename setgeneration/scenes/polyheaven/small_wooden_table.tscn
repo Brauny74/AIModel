@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnccryt22b21a"]
+
+[ext_resource type="PackedScene" uid="uid://bm63uptpbqrvx" path="res://models/polyheaven/small_wooden_table_01_1k.tscn" id="1_iwnjp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ohpms"]
+size = Vector3(0.952026, 0.545898, 0.461487)
+
+[node name="SmallWoodenTable" type="Node3D"]
+
+[node name="small_wooden_table_01_1k" parent="." instance=ExtResource("1_iwnjp")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="small_wooden_table_01_1k"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="small_wooden_table_01_1k/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00140381, 0.265259, 0.00473022)
+shape = SubResource("BoxShape3D_ohpms")
